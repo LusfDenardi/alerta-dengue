@@ -1,0 +1,2 @@
+-r requirements.txt
+torch==2.15.0  # CPU: pip install torch --index-url https://download.pytorch.org/whl/cpu

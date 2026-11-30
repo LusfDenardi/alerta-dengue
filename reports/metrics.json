@@ -1,0 +1,485 @@
+{
+  "params": {
+    "1": {
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0
+    },
+    "2": {
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+    },
+    "3": {
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+    },
+    "4": {
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+    },
+    "5": {
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 80,
+      "l2_regularization": 1.0
+    },
+    "6": {
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 80,
+      "l2_regularization": 0.0
+    },
+    "7": {
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 80,
+      "l2_regularization": 1.0
+    },
+    "8": {
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 80,
+      "l2_regularization": 1.0
+    }
+  },
+  "n_cities": 57,
+  "n_train_rows": 166440,
+  "n_test_rows": 47880,
+  "results": {
+    "1": {
+      "Persistência (repete última semana)": {
+        "mae_log": 0.19056529515128776,
+        "mae_cases": 132.62589807852964,
+        "alert_acc": 0.8685045948203843,
+        "alert_f1_macro": 0.8254299058527755,
+        "epidemia_recall": 0.9312328767123288,
+        "epidemia_precision": 0.9274215552523875
+      },
+      "Sazonal ingênuo (mesma semana ano passado)": {
+        "mae_log": 0.8422242650794505,
+        "mae_cases": 985.1942334466156,
+        "alert_acc": 0.526984126984127,
+        "alert_f1_macro": 0.445198903984386,
+        "epidemia_recall": 0.6386301369863013,
+        "epidemia_precision": 0.6837782340862423
+      },
+      "Regressão Ridge": {
+        "mae_log": 0.18242982856818252,
+        "mae_cases": 126.60589204231292,
+        "alert_acc": 0.8735171261487051,
+        "alert_f1_macro": 0.8317798008429403,
+        "epidemia_recall": 0.9328767123287671,
+        "epidemia_precision": 0.932621199671323
+      },
+      "Gradient Boosting (nosso modelo)": {
+        "mae_log": 0.17623837404266635,
+        "mae_cases": 125.5301497981351,
+        "alert_acc": 0.8783625730994152,
+        "alert_f1_macro": 0.8387557863446319,
+        "epidemia_recall": 0.9353424657534246,
+        "epidemia_precision": 0.9350862777321282,
+        "cobertura_intervalo_80": 0.7873015873015873
+      },
+      "LSTM (rede neural)": {
+        "mae_log": 0.17767798155317788,
+        "mae_cases": 107.41132394142018,
+        "alert_acc": 0.8716791979949875,
+        "alert_f1_macro": 0.8296095458455977,
+        "epidemia_recall": 0.9315068493150684,
+        "epidemia_precision": 0.9299781181619255
+      }
+    },
+    "2": {
+      "Persistência (repete última semana)": {
+        "mae_log": 0.2772300564234207,
+        "mae_cases": 230.78412698412697,
+        "alert_acc": 0.8382623224728488,
+        "alert_f1_macro": 0.7865973314993454,
+        "epidemia_recall": 0.9158904109589041,
+        "epidemia_precision": 0.9027815284904132
+      },
+      "Sazonal ingênuo (mesma semana ano passado)": {
+        "mae_log": 0.8422242650794505,
+        "mae_cases": 985.1942334466156,
+        "alert_acc": 0.526984126984127,
+        "alert_f1_macro": 0.445198903984386,
+        "epidemia_recall": 0.6386301369863013,
+        "epidemia_precision": 0.6837782340862423
+      },
+      "Regressão Ridge": {
+        "mae_log": 0.24890792072827736,
+        "mae_cases": 192.20438248894504,
+        "alert_acc": 0.8449456975772766,
+        "alert_f1_macro": 0.7956219613805121,
+        "epidemia_recall": 0.9167123287671233,
+        "epidemia_precision": 0.9119651131098392
+      },
+      "Gradient Boosting (nosso modelo)": {
+        "mae_log": 0.23608724858167573,
+        "mae_cases": 185.58797004760314,
+        "alert_acc": 0.8514619883040936,
+        "alert_f1_macro": 0.8047404157502553,
+        "epidemia_recall": 0.916986301369863,
+        "epidemia_precision": 0.9205170517051705,
+        "cobertura_intervalo_80": 0.7535505430242272
+      },
+      "LSTM (rede neural)": {
+        "mae_log": 0.24490578652558545,
+        "mae_cases": 172.49382060367213,
+        "alert_acc": 0.8469507101086049,
+        "alert_f1_macro": 0.8005764922691823,
+        "epidemia_recall": 0.9090410958904109,
+        "epidemia_precision": 0.9165745856353591
+      }
+    },
+    "confusion_h2": {
+      "labels": [
+        "Baixo",
+        "Alerta",
+        "Epidemia"
+      ],
+      "matrix": [
+        [
+          943,
+          159,
+          55
+        ],
+        [
+          138,
+          806,
+          234
+        ],
+        [
+          72,
+          231,
+          3347
+        ]
+      ]
+    },
+    "feature_importance_h2": {
+      "y_lag0": 1.09604,
+      "y_lag1": 0.02524,
+      "y_mean52": 0.02358,
+      "target_week_cos": 0.02323,
+      "target_week_sin": 0.02065,
+      "y_diff4": 0.01822,
+      "y_ma4": 0.0114,
+      "umid_med_ma4_lag4": 0.00615,
+      "y_target_lastyear": 0.00508,
+      "y_lag3": 0.00412,
+      "y_diff1": 0.00294,
+      "y_target_2years": 0.00207,
+      "umid_med_ma4": 0.00185,
+      "temp_med_ma4_lag4": 0.00145,
+      "temp_med_ma8": 0.00136,
+      "y_lag6": 0.00129,
+      "y_max52": 0.00099,
+      "y_std8": 0.00089,
+      "temp_min_ma4_lag4": 0.00077,
+      "log_pop": 0.00062,
+      "y_ma8": 0.00044,
+      "y_lag2": 0.0004,
+      "temp_max_ma8": 0.00023,
+      "y_lag4": 0.00021,
+      "y_lag5": 0.00019,
+      "y_sum52": 0.00016,
+      "temp_max_ma4": 0.00013,
+      "umid_min_ma4_lag4": 0.00013,
+      "temp_min_ma8": -0.0,
+      "temp_max_ma4_lag4": 0.0,
+      "y_sum26": -0.00023,
+      "umid_min_ma4": -0.00027,
+      "y_lag7": -0.00034,
+      "umid_min_ma8": -0.00056,
+      "umid_med_ma8": -0.00062,
+      "temp_min_ma4": -0.00071,
+      "temp_med_ma4": -0.00114
+    },
+    "3": {
+      "Persistência (repete última semana)": {
+        "mae_log": 0.3527256889630326,
+        "mae_cases": 324.9590643274854,
+        "alert_acc": 0.8083542188805347,
+        "alert_f1_macro": 0.7479846077196134,
+        "epidemia_recall": 0.8975342465753424,
+        "epidemia_precision": 0.8837334772052873
+      },
+      "Sazonal ingênuo (mesma semana ano passado)": {
+        "mae_log": 0.8422242650794505,
+        "mae_cases": 985.1942334466156,
+        "alert_acc": 0.526984126984127,
+        "alert_f1_macro": 0.445198903984386,
+        "epidemia_recall": 0.6386301369863013,
+        "epidemia_precision": 0.6837782340862423
+      },
+      "Regressão Ridge": {
+        "mae_log": 0.3026202797311376,
+        "mae_cases": 247.64176154998017,
+        "alert_acc": 0.825563909774436,
+        "alert_f1_macro": 0.7717257847315087,
+        "epidemia_recall": 0.9038356164383562,
+        "epidemia_precision": 0.8994002181025081
+      },
+      "Gradient Boosting (nosso modelo)": {
+        "mae_log": 0.28428711641186577,
+        "mae_cases": 246.00495597777464,
+        "alert_acc": 0.8342522974101921,
+        "alert_f1_macro": 0.7840888114666483,
+        "epidemia_recall": 0.9041095890410958,
+        "epidemia_precision": 0.9108473640629313,
+        "cobertura_intervalo_80": 0.7403508771929824
+      },
+      "LSTM (rede neural)": {
+        "mae_log": 0.2980726912594422,
+        "mae_cases": 223.78359371643774,
+        "alert_acc": 0.8233918128654971,
+        "alert_f1_macro": 0.7706095221330306,
+        "epidemia_recall": 0.8923287671232877,
+        "epidemia_precision": 0.9069896964633807
+      }
+    },
+    "4": {
+      "Persistência (repete última semana)": {
+        "mae_log": 0.42880042737534285,
+        "mae_cases": 418.5625730994152,
+        "alert_acc": 0.7899749373433584,
+        "alert_f1_macro": 0.7240437189512772,
+        "epidemia_recall": 0.8876712328767123,
+        "epidemia_precision": 0.867005619480867
+      },
+      "Sazonal ingênuo (mesma semana ano passado)": {
+        "mae_log": 0.8422242650794505,
+        "mae_cases": 985.1942334466156,
+        "alert_acc": 0.526984126984127,
+        "alert_f1_macro": 0.445198903984386,
+        "epidemia_recall": 0.6386301369863013,
+        "epidemia_precision": 0.6837782340862423
+      },
+      "Regressão Ridge": {
+        "mae_log": 0.3522199833370735,
+        "mae_cases": 301.32769643437433,
+        "alert_acc": 0.7973266499582289,
+        "alert_f1_macro": 0.7375126390267971,
+        "epidemia_recall": 0.8832876712328767,
+        "epidemia_precision": 0.8830457408929061
+      },
+      "Gradient Boosting (nosso modelo)": {
+        "mae_log": 0.332930454880016,
+        "mae_cases": 306.12784086019934,
+        "alert_acc": 0.8173767752715121,
+        "alert_f1_macro": 0.7650897465996801,
+        "epidemia_recall": 0.8898630136986302,
+        "epidemia_precision": 0.8999722914934885,
+        "cobertura_intervalo_80": 0.7268170426065163
+      },
+      "LSTM (rede neural)": {
+        "mae_log": 0.34765145649076945,
+        "mae_cases": 274.02604257080327,
+        "alert_acc": 0.8090225563909774,
+        "alert_f1_macro": 0.754263858499335,
+        "epidemia_recall": 0.8780821917808219,
+        "epidemia_precision": 0.8997754070746772
+      }
+    },
+    "5": {
+      "Persistência (repete última semana)": {
+        "mae_log": 0.5040242123897323,
+        "mae_cases": 511.10025062656644,
+        "alert_acc": 0.7600668337510442,
+        "alert_f1_macro": 0.6906843672009777,
+        "epidemia_recall": 0.8602739726027397,
+        "epidemia_precision": 0.844994617868676
+      },
+      "Sazonal ingênuo (mesma semana ano passado)": {
+        "mae_log": 0.8422242650794505,
+        "mae_cases": 985.1942334466156,
+        "alert_acc": 0.526984126984127,
+        "alert_f1_macro": 0.445198903984386,
+        "epidemia_recall": 0.6386301369863013,
+        "epidemia_precision": 0.6837782340862423
+      },
+      "Regressão Ridge": {
+        "mae_log": 0.40025938814044365,
+        "mae_cases": 354.72198007256657,
+        "alert_acc": 0.7812865497076024,
+        "alert_f1_macro": 0.718160165254794,
+        "epidemia_recall": 0.8723287671232877,
+        "epidemia_precision": 0.8692328692328692
+      },
+      "Gradient Boosting (nosso modelo)": {
+        "mae_log": 0.37854899529418296,
+        "mae_cases": 345.3767441469192,
+        "alert_acc": 0.795655806182122,
+        "alert_f1_macro": 0.7360676401782699,
+        "epidemia_recall": 0.8808219178082192,
+        "epidemia_precision": 0.8834844737565265,
+        "cobertura_intervalo_80": 0.7054302422723475
+      },
+      "LSTM (rede neural)": {
+        "mae_log": 0.39688433491141856,
+        "mae_cases": 321.38337017688616,
+        "alert_acc": 0.7807852965747702,
+        "alert_f1_macro": 0.7207857270757033,
+        "epidemia_recall": 0.8553424657534247,
+        "epidemia_precision": 0.8821701045493077
+      }
+    },
+    "6": {
+      "Persistência (repete última semana)": {
+        "mae_log": 0.5723713600749039,
+        "mae_cases": 598.240768588137,
+        "alert_acc": 0.7366750208855471,
+        "alert_f1_macro": 0.6640704177889899,
+        "epidemia_recall": 0.838904109589041,
+        "epidemia_precision": 0.8307107976125881
+      },
+      "Sazonal ingênuo (mesma semana ano passado)": {
+        "mae_log": 0.8422242650794505,
+        "mae_cases": 985.1942334466156,
+        "alert_acc": 0.526984126984127,
+        "alert_f1_macro": 0.445198903984386,
+        "epidemia_recall": 0.6386301369863013,
+        "epidemia_precision": 0.6837782340862423
+      },
+      "Regressão Ridge": {
+        "mae_log": 0.4412197804586631,
+        "mae_cases": 403.88021638231356,
+        "alert_acc": 0.7652464494569757,
+        "alert_f1_macro": 0.6978542074800623,
+        "epidemia_recall": 0.8635616438356164,
+        "epidemia_precision": 0.8558240564756991
+      },
+      "Gradient Boosting (nosso modelo)": {
+        "mae_log": 0.42140126169575315,
+        "mae_cases": 393.6102671557734,
+        "alert_acc": 0.7756056808688387,
+        "alert_f1_macro": 0.7149895657737533,
+        "epidemia_recall": 0.8613698630136987,
+        "epidemia_precision": 0.8687482730035921,
+        "cobertura_intervalo_80": 0.7059314954051796
+      },
+      "LSTM (rede neural)": {
+        "mae_log": 0.43409847943383767,
+        "mae_cases": 363.20165021901136,
+        "alert_acc": 0.7627401837928154,
+        "alert_f1_macro": 0.6992608656084786,
+        "epidemia_recall": 0.8402739726027397,
+        "epidemia_precision": 0.8787965616045845
+      }
+    },
+    "7": {
+      "Persistência (repete última semana)": {
+        "mae_log": 0.6411840393229401,
+        "mae_cases": 681.8793650793651,
+        "alert_acc": 0.7101086048454469,
+        "alert_f1_macro": 0.6348878238167764,
+        "epidemia_recall": 0.8131506849315069,
+        "epidemia_precision": 0.8135964912280702
+      },
+      "Sazonal ingênuo (mesma semana ano passado)": {
+        "mae_log": 0.8422242650794505,
+        "mae_cases": 985.1942334466156,
+        "alert_acc": 0.526984126984127,
+        "alert_f1_macro": 0.445198903984386,
+        "epidemia_recall": 0.6386301369863013,
+        "epidemia_precision": 0.6837782340862423
+      },
+      "Regressão Ridge": {
+        "mae_log": 0.48102230580306354,
+        "mae_cases": 447.51560551629274,
+        "alert_acc": 0.7456975772765246,
+        "alert_f1_macro": 0.6743699590780557,
+        "epidemia_recall": 0.8493150684931506,
+        "epidemia_precision": 0.8398807911135193
+      },
+      "Gradient Boosting (nosso modelo)": {
+        "mae_log": 0.45982709776344277,
+        "mae_cases": 435.08024538305995,
+        "alert_acc": 0.7615705931495406,
+        "alert_f1_macro": 0.7005337554162936,
+        "epidemia_recall": 0.8476712328767123,
+        "epidemia_precision": 0.8594444444444445,
+        "cobertura_intervalo_80": 0.6858813700918964
+      },
+      "LSTM (rede neural)": {
+        "mae_log": 0.47585244799872695,
+        "mae_cases": 401.5111042000879,
+        "alert_acc": 0.7461988304093568,
+        "alert_f1_macro": 0.6819756164713597,
+        "epidemia_recall": 0.8213698630136986,
+        "epidemia_precision": 0.8707522509439443
+      }
+    },
+    "8": {
+      "Persistência (repete última semana)": {
+        "mae_log": 0.7092854111368887,
+        "mae_cases": 758.5530492898914,
+        "alert_acc": 0.6913951545530493,
+        "alert_f1_macro": 0.6128709375151543,
+        "epidemia_recall": 0.7964383561643835,
+        "epidemia_precision": 0.8037047276748687
+      },
+      "Sazonal ingênuo (mesma semana ano passado)": {
+        "mae_log": 0.8422242650794505,
+        "mae_cases": 985.1942334466156,
+        "alert_acc": 0.526984126984127,
+        "alert_f1_macro": 0.445198903984386,
+        "epidemia_recall": 0.6386301369863013,
+        "epidemia_precision": 0.6837782340862423
+      },
+      "Regressão Ridge": {
+        "mae_log": 0.5149498033991885,
+        "mae_cases": 485.8003804781612,
+        "alert_acc": 0.7319966583124478,
+        "alert_f1_macro": 0.6590756294302977,
+        "epidemia_recall": 0.8378082191780822,
+        "epidemia_precision": 0.8303013847407005
+      },
+      "Gradient Boosting (nosso modelo)": {
+        "mae_log": 0.4949172599071333,
+        "mae_cases": 483.9106073747393,
+        "alert_acc": 0.746031746031746,
+        "alert_f1_macro": 0.682703091154582,
+        "epidemia_recall": 0.8353424657534246,
+        "epidemia_precision": 0.8488307349665924,
+        "cobertura_intervalo_80": 0.6736842105263158
+      },
+      "LSTM (rede neural)": {
+        "mae_log": 0.5118348115079836,
+        "mae_cases": 436.9524696893871,
+        "alert_acc": 0.7298245614035088,
+        "alert_f1_macro": 0.6653688112982549,
+        "epidemia_recall": 0.8024657534246575,
+        "epidemia_precision": 0.8612172890326375
+      }
+    }
+  },
+  "lstm": {
+    "seq_len": 26,
+    "hidden": 64,
+    "layers": 2,
+    "epochs": 4,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "seq_features": [
+      "y",
+      "temp_min",
+      "temp_med",
+      "temp_max",
+      "umid_med",
+      "umid_min",
+      "week_sin",
+      "week_cos"
+    ]
+  }
+}
