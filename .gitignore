@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .streamlit/secrets.toml
 Intrucoes_de_resposta.txt
+Imagem colada*.png
